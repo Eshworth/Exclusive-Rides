@@ -157,7 +157,7 @@ export default function BookingSection({
     const cleanedPhone = formData.phone.replace(/[\s()-]/g, '');
     if (!cleanedPhone || !/^\+?\d{7,15}$/.test(cleanedPhone)) {
       nextErrors.phone =
-        'Please enter a valid phone number (e.g. 0787357181 or +263787357181).';
+        'Please enter a valid phone number (e.g. 0774093471 or +263774093471).';
     }
 
     if (
@@ -257,7 +257,7 @@ export default function BookingSection({
       const responseText = await response.text();
       if (responseText.includes('/@vite/client')) {
         throw new Error(
-          'Online form delivery activates automatically once this site is deployed on Netlify. In preview mode, please call one of our Mutare numbers directly.'
+          'Online form delivery activates automatically once this site is deployed on Netlify. In preview mode, please call our Mutare office directly on 0774093471.'
         );
       }
 
@@ -315,32 +315,29 @@ export default function BookingSection({
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-white/80">
               Need a quick quotation or prefer to discuss your group&apos;s
-              route over the phone? Tap any number below to call us directly.
+              route over the phone? Tap the number below to call us directly.
             </p>
 
             <div className="mt-6 space-y-3">
-              {BUSINESS_INFO.phones.map((phone) => (
-                <a
-                  key={phone.raw}
-                  href={phone.href}
-                  className="flex min-h-13 items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 transition-colors duration-150 hover:border-[#EFAA0A] hover:bg-white/10"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EFAA0A] text-[#051634]">
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="font-heading text-base font-bold text-white tabular-nums">
-                        {phone.raw}
-                      </p>
-                      <p className="text-xs text-white/70">{phone.label}</p>
-                    </div>
-                  </div>
-                  <span className="font-heading text-xs font-semibold text-[#EFAA0A]">
-                    Call
+              <a
+                href="tel:0780996061"
+                className="flex min-h-13 items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 transition-colors duration-150 hover:border-[#EFAA0A] hover:bg-white/10"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EFAA0A] text-[#051634]">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
-                </a>
-              ))}
+                  <div>
+                    <p className="font-heading text-base font-bold text-white tabular-nums">
+                      0780996061
+                    </p>
+                    <p className="text-xs text-white/70">Bookings &amp; Enquiries</p>
+                  </div>
+                </div>
+                <span className="font-heading text-xs font-semibold text-[#EFAA0A]">
+                  Call
+                </span>
+              </a>
             </div>
 
             <div className="mt-8 border-t border-white/15 pt-6">

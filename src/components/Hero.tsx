@@ -71,11 +71,11 @@ export default function Hero({ onRequestQuote, onOpenLightbox }: HeroProps) {
                 ·
               </span>
               <a
-                href={BUSINESS_INFO.phones[0].href}
+                href="tel:0780996061"
                 className="inline-flex items-center gap-2 font-heading font-semibold text-white transition-colors hover:text-[#EFAA0A]"
               >
                 <Phone className="h-4 w-4 text-[#EFAA0A]" aria-hidden="true" />
-                <span className="tabular-nums">{BUSINESS_INFO.phones[0].raw}</span>
+                <span className="tabular-nums">0780996061</span>
               </a>
             </div>
           </motion.div>
@@ -90,7 +90,7 @@ export default function Hero({ onRequestQuote, onOpenLightbox }: HeroProps) {
             <button
               type="button"
               onClick={() => onOpenLightbox(heroPhoto)}
-              aria-label="View full photograph of EXCLUSIVE RIDES 32-seater bus and trailer"
+              aria-label="View full photograph of EXCLUSIVE RIDES 32-seater buses"
               className="group relative block h-full min-h-[260px] w-full cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-[#0C234B] text-left shadow-xl sm:min-h-[380px] lg:min-h-[460px]"
             >
               <img
@@ -107,10 +107,10 @@ export default function Hero({ onRequestQuote, onOpenLightbox }: HeroProps) {
                 <div className="flex items-end justify-between gap-4">
                   <div>
                     <p className="font-heading text-sm font-bold text-white sm:text-base">
-                      32-Seater Passenger Bus &amp; Trailer Option
+                      EXCLUSIVE RIDES 32-Seater Passenger Buses
                     </p>
                     <p className="mt-0.5 text-xs text-white/80 sm:text-sm">
-                      Actual EXCLUSIVE RIDES vehicle · Click to view full photo
+                      Actual EXCLUSIVE RIDES fleet · Click to view full photo
                     </p>
                   </div>
                 </div>

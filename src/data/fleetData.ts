@@ -36,22 +36,10 @@ export const BUSINESS_INFO = {
   coverage: 'Bus hire from Mutare to destinations anywhere in Zimbabwe.',
   phones: [
     {
-      display: '0787 357 181',
-      raw: '0787357181',
-      href: 'tel:0787357181',
-      label: 'Primary Booking Line',
-    },
-    {
       display: '0774 093 471',
       raw: '0774093471',
       href: 'tel:0774093471',
-      label: 'Enquiries & Quotes',
-    },
-    {
-      display: '0773 157 509',
-      raw: '0773157509',
-      href: 'tel:0773157509',
-      label: 'Transport Desk',
+      label: 'Bookings & Enquiries',
     },
   ] as ContactPhone[],
 } as const;
@@ -71,11 +59,11 @@ export const NAV_LINKS = [
  */
 export const FLEET_PHOTOS: FleetPhoto[] = [
   {
-    id: 'bus-trailer-side',
-    src: '/assets/aistudio/file_00000000ba8c61f585b12e478ddf3c9d_4cd2cf7c.png',
-    alt: 'EXCLUSIVE RIDES white 32-seater bus hitched to a utility luggage trailer in daylight',
-    title: '32-Seater Bus with Trailer',
-    caption: 'Full side profile of our 32-seater bus hitched to a luggage trailer, ready for group departures from Mutare.',
+    id: 'fleet-two-buses-daylight',
+    src: '/assets/aistudio/Gemini_Generated_Image_2s5t0d2s5t0d2s5t_d2ed3298.jpg',
+    alt: 'Two EXCLUSIVE RIDES white 32-seater buses parked side by side in bright daylight',
+    title: 'EXCLUSIVE RIDES 32-Seater Buses',
+    caption: 'Our white 32-seater passenger buses parked together and ready for group departures from Mutare across Zimbabwe.',
     category: 'buses',
     objectPosition: 'object-center',
   },
@@ -98,22 +86,13 @@ export const FLEET_PHOTOS: FleetPhoto[] = [
     objectPosition: 'object-[50%_55%]',
   },
   {
-    id: 'fleet-front-three-quarter',
-    src: '/assets/aistudio/20260814_152758_11e169de.jpg',
-    alt: 'Two EXCLUSIVE RIDES white 32-seater buses parked together in Mutare',
+    id: 'fleet-rear-daylight-hills',
+    src: '/assets/aistudio/Gemini_Generated_Image_5zpcw55zpcw55zpc_9c2f401e.jpg',
+    alt: 'Rear view of two EXCLUSIVE RIDES white 32-seater buses parked side by side against Zimbabwean hills',
     title: 'EXCLUSIVE RIDES 32-Seater Fleet',
-    caption: 'Two 32-seater buses from the EXCLUSIVE RIDES fleet parked at our Mutare base.',
+    caption: 'Rear view of our two white 32-seater buses parked side by side and ready for nationwide group travel.',
     category: 'buses',
-    objectPosition: 'object-[50%_52%]',
-  },
-  {
-    id: 'fleet-rear-view',
-    src: '/assets/aistudio/IMG-20261003-WA0044_3ac86301.jpg',
-    alt: 'Rear exterior view of two EXCLUSIVE RIDES white 32-seater buses parked side by side',
-    title: 'Rear Fleet Profile',
-    caption: 'Rear view of our white 32-seater passenger buses ready for long-distance Zimbabwe routes.',
-    category: 'buses',
-    objectPosition: 'object-[50%_56%]',
+    objectPosition: 'object-center',
   },
   {
     id: 'cabin-patterned-seats',
@@ -135,19 +114,13 @@ export const FLEET_PHOTOS: FleetPhoto[] = [
   },
 ];
 
-export const BUS_CAROUSEL_PHOTOS: FleetPhoto[] = [
-  FLEET_PHOTOS[0],
-  FLEET_PHOTOS[1],
-  FLEET_PHOTOS[3],
-  FLEET_PHOTOS[4],
-  FLEET_PHOTOS[5],
-  FLEET_PHOTOS[6],
-];
+export const BUS_CAROUSEL_PHOTOS: FleetPhoto[] = FLEET_PHOTOS.filter(
+  (photo) => photo.category !== 'trailer'
+);
 
-export const TRAILER_PHOTOS: FleetPhoto[] = [
-  FLEET_PHOTOS[2],
-  FLEET_PHOTOS[0],
-];
+export const TRAILER_PHOTOS: FleetPhoto[] = FLEET_PHOTOS.filter(
+  (photo) => photo.category === 'trailer'
+);
 
 export const WHY_CHOOSE_ITEMS = [
   {
@@ -172,6 +145,6 @@ export const WHY_CHOOSE_ITEMS = [
     number: '04',
     title: 'Direct & Straightforward Enquiries',
     description:
-      'Request a quotation online in minutes or speak directly with our Mutare team on any of our three dedicated telephone lines.',
+      'Request a quotation online in minutes or speak directly with our Mutare team by telephone.',
   },
 ] as const;

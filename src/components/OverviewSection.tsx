@@ -43,7 +43,7 @@ export default function OverviewSection({ onSelectService }: OverviewSectionProp
                   alt={FLEET_PHOTOS[3].alt}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-[50%_52%] transition-transform duration-500 hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">

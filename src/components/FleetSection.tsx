@@ -129,7 +129,7 @@ export default function FleetSection({
             </div>
 
             {/* Thumbnail Strip */}
-            <div className="grid grid-cols-6 gap-2 border-b border-[#051634]/10 bg-[#F5F0E8]/60 p-3">
+            <div className="grid grid-cols-5 gap-2 border-b border-[#051634]/10 bg-[#F5F0E8]/60 p-3">
               {BUS_CAROUSEL_PHOTOS.map((photo, index) => {
                 const isSelected = index === busIndex;
                 return (
@@ -220,29 +220,32 @@ export default function FleetSection({
               />
 
               {/* Prev / Next Trailer Photo Controls */}
-              <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
-                <button
-                  type="button"
-                  onClick={handlePrevTrailer}
-                  aria-label="Previous trailer photograph"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#051634]/80 text-white backdrop-blur-xs transition-colors hover:bg-[#EFAA0A] hover:text-[#051634]"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextTrailer}
-                  aria-label="Next trailer photograph"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#051634]/80 text-white backdrop-blur-xs transition-colors hover:bg-[#EFAA0A] hover:text-[#051634]"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
+              {TRAILER_PHOTOS.length > 1 && (
+                <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={handlePrevTrailer}
+                    aria-label="Previous trailer photograph"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#051634]/80 text-white backdrop-blur-xs transition-colors hover:bg-[#EFAA0A] hover:text-[#051634]"
+                  >
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextTrailer}
+                    aria-label="Next trailer photograph"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#051634]/80 text-white backdrop-blur-xs transition-colors hover:bg-[#EFAA0A] hover:text-[#051634]"
+                  >
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
 
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#051634]/90 via-[#051634]/50 to-transparent px-4 pb-3 pt-10 text-white sm:px-5">
                 <p className="truncate font-heading text-xs font-semibold text-[#EFAA0A] tabular-nums">
-                  Photo {trailerIndex + 1} of {TRAILER_PHOTOS.length} ·{' '}
-                  {activeTrailerPhoto.title}
+                  {TRAILER_PHOTOS.length > 1
+                    ? `Photo ${trailerIndex + 1} of ${TRAILER_PHOTOS.length} · ${activeTrailerPhoto.title}`
+                    : activeTrailerPhoto.title}
                 </p>
                 <button
                   type="button"
