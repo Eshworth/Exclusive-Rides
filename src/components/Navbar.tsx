@@ -174,13 +174,26 @@ export default function Navbar({ onRequestQuote }: NavbarProps) {
                 <span className="font-heading font-semibold text-[#051634]">
                   Call Mutare Office:
                 </span>
-                <a
-                  href={BUSINESS_INFO.phones[0].href}
-                  className="inline-flex items-center gap-1.5 font-heading font-bold text-[#051634] underline decoration-[#EFAA0A] underline-offset-4"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#EFAA0A]" />
-                  <span className="tabular-nums">{BUSINESS_INFO.phones[0].raw}</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  {BUSINESS_INFO.phones.map((phone, idx) => (
+                    <span key={phone.raw} className="inline-flex items-center gap-2">
+                      {idx > 0 && (
+                        <span aria-hidden="true" className="text-[#051634]/35">
+                          /
+                        </span>
+                      )}
+                      <a
+                        href={phone.href}
+                        className="inline-flex items-center gap-1.5 font-heading font-bold text-[#051634] underline decoration-[#EFAA0A] underline-offset-4"
+                      >
+                        {idx === 0 && (
+                          <Phone className="h-3.5 w-3.5 text-[#EFAA0A]" />
+                        )}
+                        <span className="tabular-nums">{phone.raw}</span>
+                      </a>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

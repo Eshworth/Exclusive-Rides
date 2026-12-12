@@ -52,14 +52,14 @@ export default function ContactSection({ onRequestQuote }: ContactSectionProps) 
           </button>
         </div>
 
-        {/* Contact Details Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Clickable Telephone Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {BUSINESS_INFO.phones.map((phone) => {
             const isCopied = copiedPhone === phone.raw;
             return (
               <div
                 key={phone.raw}
-                className="flex flex-col justify-between rounded-xl border border-[#051634]/12 bg-white p-6 sm:p-8 lg:col-span-5"
+                className="flex flex-col justify-between rounded-xl border border-[#051634]/12 bg-white p-6 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -109,38 +109,33 @@ export default function ContactSection({ onRequestQuote }: ContactSectionProps) 
               </div>
             );
           })}
+        </div>
 
-          {/* Location & Coverage Card */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#051634]/12 bg-white p-6 sm:p-8 lg:col-span-7">
-            <div className="flex items-start gap-4">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F5F0E8] text-[#051634]">
-                <MapPin className="h-6 w-6 text-[#EFAA0A]" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-heading text-xs font-semibold text-[#051634]/60">
-                  Location &amp; Service Coverage
-                </p>
-                <h3 className="mt-1 font-heading text-xl font-bold text-[#051634]">
-                  {BUSINESS_INFO.name} — {BUSINESS_INFO.location}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#051634]/78 sm:text-base">
-                  {BUSINESS_INFO.coverage} Optional trailer hire is available on
-                  request when submitting your quotation enquiry.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 border-t border-[#051634]/10 pt-4">
-              <button
-                type="button"
-                onClick={onRequestQuote}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md border border-[#051634] px-5 py-2.5 font-heading text-sm font-semibold text-[#051634] transition-colors hover:bg-[#051634] hover:text-white"
-              >
-                <span>Go to Booking Form</span>
-                <ArrowRight className="h-4 w-4 text-[#EFAA0A]" aria-hidden="true" />
-              </button>
+        {/* Location & Coverage Strip */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-xl border border-[#051634]/12 bg-white p-6 sm:p-8 md:flex-row md:items-center">
+          <div className="flex items-start gap-4">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F5F0E8] text-[#051634]">
+              <MapPin className="h-6 w-6 text-[#EFAA0A]" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-heading text-lg font-bold text-[#051634]">
+                {BUSINESS_INFO.name} — {BUSINESS_INFO.location}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#051634]/78 sm:text-base">
+                {BUSINESS_INFO.coverage} Optional trailer hire is available on
+                request when submitting your quotation enquiry.
+              </p>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={onRequestQuote}
+            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md border border-[#051634] px-5 py-2.5 font-heading text-sm font-semibold text-[#051634] transition-colors hover:bg-[#051634] hover:text-white"
+          >
+            <span>Go to Booking Form</span>
+            <ArrowRight className="h-4 w-4 text-[#EFAA0A]" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

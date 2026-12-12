@@ -70,13 +70,24 @@ export default function Hero({ onRequestQuote, onOpenLightbox }: HeroProps) {
               <span aria-hidden="true" className="hidden text-white/30 sm:inline">
                 ·
               </span>
-              <a
-                href="tel:0780996061"
-                className="inline-flex items-center gap-2 font-heading font-semibold text-white transition-colors hover:text-[#EFAA0A]"
-              >
+              <div className="inline-flex flex-wrap items-center gap-2 font-heading font-semibold text-white">
                 <Phone className="h-4 w-4 text-[#EFAA0A]" aria-hidden="true" />
-                <span className="tabular-nums">0780996061</span>
-              </a>
+                {BUSINESS_INFO.phones.map((phone, idx) => (
+                  <span key={phone.raw} className="inline-flex items-center gap-2">
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-white/40">
+                        /
+                      </span>
+                    )}
+                    <a
+                      href={phone.href}
+                      className="transition-colors hover:text-[#EFAA0A] tabular-nums"
+                    >
+                      {phone.raw}
+                    </a>
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
 

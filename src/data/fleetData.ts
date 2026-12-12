@@ -19,6 +19,7 @@ export interface ContactPhone {
   display: string;
   raw: string;
   href: string;
+  whatsappHref: string;
   label: string;
 }
 
@@ -36,10 +37,20 @@ export const BUSINESS_INFO = {
   coverage: 'Bus hire from Mutare to destinations anywhere in Zimbabwe.',
   phones: [
     {
-      display: '0774 093 471',
-      raw: '0774093471',
-      href: 'tel:0774093471',
+      display: '0780 996 016',
+      raw: '0780996016',
+      href: 'tel:0780996016',
+      whatsappHref:
+        'https://wa.me/263780996016?text=Hello%20EXCLUSIVE%20RIDES%2C%20I%20would%20like%20to%20request%20a%20quote.',
       label: 'Bookings & Enquiries',
+    },
+    {
+      display: '0713 191 565',
+      raw: '0713191565',
+      href: 'tel:0713191565',
+      whatsappHref:
+        'https://wa.me/263713191565?text=Hello%20EXCLUSIVE%20RIDES%2C%20I%20would%20like%20to%20request%20a%20quote.',
+      label: 'Alternative Booking Line',
     },
   ] as ContactPhone[],
 } as const;
